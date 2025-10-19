@@ -1,0 +1,123 @@
+.logged-in-section {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.logged-in-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.logged-in-section:hover::before {
+    left: 100%;
+}
+
+.logged-in-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.logout-action {
+    text-align: center;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #2a2f35;
+    border-radius: 10px;
+    color: #ff4444;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.logout-action::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 68, 68, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.logout-action:hover {
+    background: rgba(255, 68, 68, 0.15);
+    border-color: #ff4444;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 
+        0 5px 15px rgba(255, 68, 68, 0.3),
+        0 0 20px rgba(255, 68, 68, 0.1);
+}
+
+.logout-action:hover::before {
+    left: 100%;
+}
+
+
+@keyframes success-pulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(0, 255, 136, 0.2),
+            inset 0 0 0 1px rgba(0, 255, 136, 0.1);
+    }
+    50% {
+        box-shadow: 
+            0 0 30px rgba(0, 255, 136, 0.4),
+            inset 0 0 0 1px rgba(0, 255, 136, 0.2);
+    }
+}
+
+.logged-in-section {
+    animation: success-pulse 3s ease-in-out infinite;
+}
+
+
+.logged-in-text::before {
+    content: '✓ ';
+    color: #00ff88;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+
+@media (max-width: 768px) {
+    .logged-in-section {
+        margin: 15px 0;
+        padding: 12px;
+    }
+    
+    .logged-in-text {
+        font-size: 0.9rem;
+    }
+    
+    .logout-action {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+}

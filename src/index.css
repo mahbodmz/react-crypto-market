@@ -5,6 +5,61 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(45deg, #0a0e17 0%, #1d2a3a 50%, #0a0e17 100%);
+  color: #ffffff;
+  position: relative;
+  overflow-x: hidden; 
+  overflow-y: hidden;
+} 
+
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #00d4ff;
+  border-radius: 50%;
+  animation: float 6s infinite linear;
+}
+
+.particle:nth-child(2n) {
+  background: #f7931a;
+  animation-duration: 8s;
+}
+
+.particle:nth-child(3n) {
+  background: #627eea;
+  animation-duration: 10s;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px);
+    opacity: 0;
+  }
 }
 
 code {

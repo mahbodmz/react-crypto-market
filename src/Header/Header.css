@@ -1,0 +1,36 @@
+.HeaderBox {
+    margin-top: 20px;
+    width: 100vw;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f1419;
+    border: 1px solid #2a2f35;
+    position: relative;
+    overflow: hidden;
+}
+
+.HeaderBox::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    animation: shimmer 3s infinite;
+}
+
+.Header {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
